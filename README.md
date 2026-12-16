@@ -1,61 +1,92 @@
-# AWS Solutions Architect Associate (SAA-C03) Study Notes
+# AWS DevOps Mastery: build "ShopFast" on AWS
 
-Simple, analogy-first notes to understand AWS and recall it on exam day. Written for college students and working professionals.
+**Level:** Beginner → Advanced · **Prerequisites:** a laptop, a browser, curiosity · **Estimated cost:** mostly free tier; every paid step is marked 💰 · **Format:** Git-ready Markdown notes
 
-## The big idea: AWS is a city you build
+> One running example, all course long: **ShopFast**, an e-commerce platform on AWS serving 10 million users across multiple Regions.
+> Every service you learn answers one question: *where does this sit in ShopFast, and what breaks if I get it wrong?*
 
-| City idea | AWS |
+## 🎯 Learning outcomes
+
+- Design secure, highly available, cost-efficient AWS architectures (AWS Well-Architected Framework).
+- Build them three ways: AWS Console, AWS CLI and Terraform.
+- Run them like a DevOps team: CI/CD, monitoring, security and cost control.
+- Prepare for **AWS Solutions Architect Associate (SAA-C03)** and **DevOps Engineer Professional (DOP-C02)**.
+
+## 🏪 Meet ShopFast
+
+```mermaid
+flowchart LR
+  U[10M users] --> R53[Route 53 DNS] --> CF[CloudFront CDN]
+  CF --> S3[(S3: website)]
+  CF --> WAF[WAF] --> ALB[Application Load Balancer]
+  ALB --> ECS[ECS / EKS containers]
+  ECS --> AUR[(Aurora: orders)]
+  ECS --> DDB[(DynamoDB: carts)]
+  ECS --> EC[(ElastiCache: cache)]
+  ECS --> SQS[SQS / SNS / EventBridge] --> L[Lambda: emails, invoices]
+```
+
+| Layer | AWS services |
 |---|---|
-| Cities | Regions |
-| Neighbourhoods in a city | Availability Zones |
-| Security office issuing ID cards | IAM |
-| Renting a car | EC2 |
-| Restaurant host and shift manager | ELB and Auto Scaling |
-| Gated colony | VPC |
-| Unlimited locker room | S3 |
-| Vending machine | Lambda |
-| Phone directory | Route 53 |
-| Ticket queue | SQS |
-| Loudspeaker | SNS |
-| Blueprint | CloudFormation |
-| CCTV | CloudWatch |
-| Visitor logbook | CloudTrail |
-| Insurance tiers | Disaster Recovery strategies |
+| Frontend | S3 + CloudFront |
+| API | ALB → ECS/EKS containers, some Lambda |
+| Data | RDS/Aurora (orders), DynamoDB (cart, sessions), ElastiCache (cache) |
+| Async | SQS, SNS, EventBridge (order events, emails) |
+| Security | IAM, KMS, Secrets Manager, WAF, Shield, GuardDuty |
+| Delivery | CodePipeline / GitHub Actions → ECR → ECS/EKS; Terraform / CloudFormation |
+| Observability | CloudWatch, X-Ray, CloudTrail |
 
-## Course map
+## 🗺️ Learning roadmap
 
-| # | Section | Analogy |
-|---|---|---|
-| 1 | [Getting Started with AWS](sections/01-getting-started.md) | Building your own city |
-| 2 | [IAM (Identity and Access Management)](sections/02-iam.md) | The city's security office issuing ID cards |
-| 3 | [Amazon EC2](sections/03-ec2.md) | Renting a car |
-| 4 | [EC2 Advanced](sections/04-ec2-advanced.md) | Parking your rental cars smartly |
-| 5 | [Elastic Load Balancer and Auto Scaling Group](sections/05-elb-asg.md) | A restaurant host and a shift manager |
-| 6 | [VPC and Networking](sections/06-vpc-networking.md) | A gated colony |
-| 7 | [Amazon S3](sections/07-s3.md) | An unlimited locker room |
-| 8 | [AWS Container Services](sections/08-containers.md) | Shipping containers at a port |
-| 9 | [AWS Databases](sections/09-databases.md) | Different kinds of libraries and filing cabinets |
-| 10 | [Big Data and Analytics](sections/10-bigdata-analytics.md) | The city's census and statistics office |
-| 11 | [Machine Learning and AI](sections/11-ml-ai.md) | Smart assistants hired by the city |
-| 12 | [AWS Edge Networking](sections/12-edge-networking.md) | Neighbourhood kiosks and express lanes |
-| 13 | [Route 53 (DNS)](sections/13-route53.md) | The city phone directory |
-| 14 | [AWS Serverless (API Gateway and Lambda)](sections/14-serverless.md) | A vending machine |
-| 15 | [AWS Integration Services](sections/15-integration.md) | A ticket queue and a loudspeaker |
-| 16 | [AWS Data Security Services](sections/16-data-security.md) | Safes, keys and key-cutters |
-| 17 | [Infrastructure as Code (CloudFormation)](sections/17-iac-cloudformation.md) | An architect's blueprint |
-| 18 | [Application Deployment](sections/18-app-deployment.md) | Moving into a fully furnished flat |
-| 19 | [AWS Monitoring and Logging](sections/19-monitoring-logging.md) | CCTV and the visitor logbook |
-| 20 | [AWS Systems Manager and More](sections/20-systems-manager.md) | The facilities management office |
-| 21 | [AWS Security Services](sections/21-security-services.md) | City guards, detectives and inspectors |
-| 22 | [Storage and Data Migration](sections/22-storage-data-migration.md) | Moving trucks and shared storerooms |
-| 23 | [Migration and Disaster Recovery](sections/23-migration-dr.md) | Insurance tiers |
-| 24 | [AWS Multi-Account Management](sections/24-multi-account.md) | A city council managing many districts |
-| 25 | [AWS Billing and Cost Management](sections/25-billing-cost.md) | The household budget |
+| # | Module | What ShopFast gets | Status |
+|---|---|---|---|
+| 00 | `00-aws-fundamentals/` | Regions, AZs, account, billing alarms, CLI | planned |
+| 01 | `01-iam-security/` | Who can do what | planned |
+| 02 | [`02-vpc-networking/`](02-vpc-networking/README.md) | The private network everything lives in | **in progress** |
+| 03 | `03-compute-ec2/` | Servers, load balancers, Auto Scaling | planned |
+| 04 | `04-storage-s3/` | Website files, invoices, CloudFront | planned |
+| 05 | `05-databases/` | Orders, carts, cache | planned |
+| 06 | `06-containers/` | ECR, ECS Fargate, EKS | planned |
+| 07 | `07-serverless/` | Lambda, API Gateway, queues, events | planned |
+| 08 | `08-iac/` | CloudFormation, Terraform, CDK | planned |
+| 09 | `09-ci-cd/` | Pipelines, GitHub Actions + OIDC | planned |
+| 10 | `10-monitoring-logging/` | CloudWatch, X-Ray, CloudTrail, Config | planned |
+| 11 | `11-security-compliance/` | KMS, secrets, WAF, GuardDuty | planned |
+| 12 | `12-cost-optimization/` | Savings Plans, Spot, Budgets | planned |
+| ★ | `projects/shopfast-on-aws/` | Capstone: all of it with Terraform + CI/CD | planned |
 
-## How to use these notes
-1. Read **The simple picture** first, then **Key concepts**.
-2. Before moving on, tick the **Recall check** boxes.
-3. Revisit **Exam tips** and **Common traps** in the week before the exam.
+## 📁 How each lesson is organised
 
-## Exam at a glance
-SAA-C03: 65 questions, 130 minutes, pass mark 720/1000. Domains: Secure Architectures (30%), Resilient Architectures (26%), High-Performing Architectures (24%), Cost-Optimized Architectures (20%).
+```
+<module>/<NN-topic>/      # e.g. 02-vpc-networking/01-vpc-cidr/
+├── notes.md           # the lesson (11 parts, always the same order)
+├── labs.md            # 3 exercises, Easy → Medium → Real-world, with 🧹 cleanup
+├── solutions.md       # lab solutions with explanations
+├── cheatsheet.md      # quick revision
+├── linkedin-post.md   # post text + character count
+├── linkedin-image.svg # 1200×1200 infographic (open in a browser, export PNG)
+├── image-prompt.md    # text-to-image prompt (alternative artistic image)
+└── code/
+    ├── terraform/     # production-style Terraform
+    └── cli/           # AWS CLI scripts (+ small Python helpers)
+```
+
+Lesson format: 🎯 Why → 🧠 Analogy → 🔍 Concept → 🗺️ Diagram → ⚖️ When to use → 💻 Hands-on → 🏭 Production → ⚠️ Mistakes → 🧪 Labs → 🎤 Interview → 📝 Cheat sheet.
+
+## 🧰 Prerequisites
+
+- An AWS account with **MFA on root** and a billing alarm.
+- AWS CLI v2, signed in with `aws configure sso` (never long-lived access keys).
+- Terraform ≥ 1.10 (for S3 native state locking).
+- Default Region in all examples: **`ap-south-1` (Mumbai)**.
+
+## 💰 Cost warning
+
+Most labs fit the AWS Free Tier. Some do not: **NAT gateways, public IPv4 addresses, interface endpoints, load balancers and databases bill by the hour.**
+Every lab ends with a 🧹 **Cleanup** section. Run it the same day. Set an AWS Budget of $5 before you start.
+
+## 🔐 Golden rules
+
+- Never commit access keys. Use IAM roles, SSO, or placeholders like `<YOUR_ACCOUNT_ID>`.
+- Tag every resource: `Project`, `Environment`, `Owner`, `CostCenter`.
+- Terraform state lives in a remote, encrypted S3 bucket, never on your laptop.

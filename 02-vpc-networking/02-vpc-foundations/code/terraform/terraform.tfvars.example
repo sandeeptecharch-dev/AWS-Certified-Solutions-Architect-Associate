@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (git-ignored) and adjust.
+region             = "ap-south-1"
+project            = "shopfast"
+environment        = "dev"
+owner              = "platform-team"
+cost_center        = "cc-1001"
+vpc_cidr           = "10.0.0.0/16"
+az_count           = 2     # 3 in prod
+enable_nat_gateway = false # true costs ~$0.056/hour per NAT + data
+single_nat_gateway = true  # false in prod (one NAT per AZ)

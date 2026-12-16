@@ -12,14 +12,15 @@
 - Keep traffic private and cheap with VPC endpoints and connect many VPCs.
 - Route users to the healthy Region with Route 53.
 
-## 📚 Sub-lessons
+## 📚 Topics (reading order)
 
-| # | Sub-lesson | Covers | ShopFast question it answers | Status |
+| # | Topic | Covers | ShopFast question it answers | Status |
 |---|---|---|---|---|
-| 2.1 | [VPC foundations](01-vpc-foundations/notes.md) | VPC, CIDR, subnets, route tables, Internet Gateway, NAT gateway | "Where do our servers and databases live, and how do they reach the internet safely?" | ✅ ready |
-| 2.2 | Security groups, NACLs & Flow Logs | Stateful vs stateless firewalls, SG referencing, VPC Flow Logs | "Who is allowed to talk to the orders database?" | next |
-| 2.3 | Private connectivity | Gateway & interface endpoints, PrivateLink, VPC peering, Transit Gateway, VPN / Direct Connect | "How do containers reach S3 and ECR without the NAT bill, and how do 20 VPCs talk?" | planned |
-| 2.4 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
+| 2.1 | [VPC CIDR](01-vpc-cidr/notes.md) | Classful vs CIDR, base address + prefix, binary, 2^(32−prefix), 5 reserved IPs, RFC 1918, /16–/28, subnets across AZs, secondary CIDRs, EKS pod space, overlap, IPAM, IPv6 | "How do we number every server in dev, staging and prod without ever clashing?" | ✅ ready |
+| 2.2 | [VPC foundations](02-vpc-foundations/notes.md) | Route tables, Internet Gateway, NAT gateway (zonal and regional), public vs private subnets | "How do our subnets reach the internet safely?" | ✅ ready |
+| 2.3 | Security groups, NACLs & Flow Logs | Stateful vs stateless firewalls, SG referencing, VPC Flow Logs | "Who is allowed to talk to the orders database?" | next |
+| 2.4 | Private connectivity | Gateway & interface endpoints, PrivateLink, VPC peering, Transit Gateway, VPN / Direct Connect | "How do containers reach S3 without the NAT bill, and how do 20 VPCs talk?" | planned |
+| 2.5 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
 
 ## 🗺️ The ShopFast network you will build
 
@@ -49,10 +50,18 @@ flowchart TB
 
 ## 📁 Folder map
 
+Every lesson folder has the same layout.
+
 ```
 02-vpc-networking/
 ├── README.md                 # this file
-└── 01-vpc-foundations/       # 2.1
+├── 01-vpc-cidr/              # 2.1
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg  image-prompt.md
+│   └── code/
+│       ├── terraform/        # cidr-plan (free, no AWS calls) + ipam
+│       └── cli/              # AWS CLI scripts + Python CIDR helpers
+└── 02-vpc-foundations/       # 2.2
     ├── notes.md  labs.md  solutions.md  cheatsheet.md
     ├── linkedin-post.md  linkedin-image.svg  image-prompt.md
     └── code/
@@ -60,4 +69,4 @@ flowchart TB
         └── cli/              # build + cleanup scripts
 ```
 
-Sub-lessons 2.2 to 2.4 get the same layout when written.
+`linkedin-image.png` (a ready PNG export of the SVG) also sits in each folder; it is git-ignored. Topics 2.3 to 2.5 get the same layout.

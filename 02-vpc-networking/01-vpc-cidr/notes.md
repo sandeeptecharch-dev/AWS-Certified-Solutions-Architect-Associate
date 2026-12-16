@@ -299,30 +299,30 @@ flowchart LR
 
 ### 6b. AWS CLI + Python 🟡
 
-**CIDR maths (local, free):** [`code/python/`](code/python/)
+**CIDR maths (local, free):** [`code/cli/`](code/cli/) (Python helpers live next to the shell scripts)
 
 ```bash
 # An IP in binary, split into network and host bits
-python3 code/python/ip_to_binary.py 10.0.16.37/16
+python3 code/cli/ip_to_binary.py 10.0.16.37/16
 # Expected:
 # Binary  : 00001010  00000000  00010000  00100101
 # Network : 0000101000000000  (16 bits, fixed)
 # Host    : 0001000000100101  (16 bits, free -> 65,536 addresses)
 
 # Size, mask, range of a CIDR
-python3 code/python/cidr_calc.py 10.0.0.0/16
+python3 code/cli/cidr_calc.py 10.0.0.0/16
 # Expected: Subnet mask 255.255.0.0 · Total addresses 65,536 · Range 10.0.0.0 -> 10.0.255.255
 
 # The 5 reserved IPs in a subnet
-python3 code/python/cidr_calc.py 10.0.0.0/24 --aws-subnet
+python3 code/cli/cidr_calc.py 10.0.0.0/24 --aws-subnet
 # Expected: .0 network, .1 router, .2 DNS, .3 future, .255 broadcast · Usable IPs: 251
 
 # Carve the VPC into /20s
-python3 code/python/cidr_calc.py 10.0.0.0/16 --split 20
+python3 code/cli/cidr_calc.py 10.0.0.0/16 --split 20
 # Expected: 16 subnets of 4,096 IPs (4,091 usable in AWS): 10.0.0.0/20, 10.0.16.0/20, ...
 
 # Check the company plan for overlaps
-python3 code/python/cidr_overlap.py --file code/python/shopfast-cidrs.txt
+python3 code/cli/cidr_overlap.py --file code/cli/shopfast-cidrs.txt
 # Expected: CLASH  prod-mumbai 10.0.0.0/16  identical  quickcart-vpc 10.0.0.0/16
 ```
 

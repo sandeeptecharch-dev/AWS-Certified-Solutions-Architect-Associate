@@ -2,7 +2,7 @@
 
 **Level:** Beginner · **Prerequisites:** none · **Estimated cost:** free · **Outcome:** a ready-to-paste post for the VPC CIDR lesson.
 
-Image to attach: `linkedin-image.svg` (open in a browser, export as 1200×1200 PNG; a PNG export is included as `linkedin-image.png`).
+Image to attach: `linkedin-image.svg` (open in a browser, export as 1200×1200 PNG; a PNG export is included as `linkedin-image.png`).  Alternative: `image-prompt.md` for AI image tools.
 
 Quiz answer for your reply: a /27 has 32 addresses, minus 5 reserved = **27 usable**.
 

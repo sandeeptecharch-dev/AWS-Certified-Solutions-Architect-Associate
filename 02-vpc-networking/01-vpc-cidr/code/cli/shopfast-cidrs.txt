@@ -1,0 +1,9 @@
+# ShopFast address plan (name  cidr). Check with: python3 cidr_overlap.py --file shopfast-cidrs.txt
+prod-mumbai          10.0.0.0/16
+staging-mumbai       10.1.0.0/16
+dev-mumbai           10.2.0.0/16
+prod-dr-singapore    10.16.0.0/16
+shared-services      10.100.0.0/16
+onprem-datacenter    172.20.0.0/16
+office-client-vpn    172.21.0.0/16
+quickcart-vpc        10.0.0.0/16

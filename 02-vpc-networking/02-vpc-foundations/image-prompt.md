@@ -1,4 +1,4 @@
-# Image prompt: 2.1 VPC Foundations
+# Image prompt: 2.2 VPC Foundations
 
 **Level:** Beginner · **Prerequisites:** none · **Estimated cost:** free (or your AI image tool's plan) · **Outcome:** an artistic alternative to `linkedin-image.svg`.
 
