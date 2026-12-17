@@ -521,4 +521,4 @@ Must-remember: **CIDR = base address + prefix · IPs = 2^(32 − prefix) · high
 
 You now have addresses for every ShopFast server. Next, you turn those subnets into a working network: **route tables** that make a subnet public or private, the **Internet Gateway** as the main gate, and **NAT gateways** so private containers can reach payment APIs. Ready in [`../02-vpc-foundations/notes.md`](../02-vpc-foundations/notes.md).
 
-After that: **2.3 Security groups, NACLs & Flow Logs** (who may talk to the orders database), **2.4 Private connectivity** (endpoints, PrivateLink, peering, Transit Gateway, VPN), **2.5 Route 53**.
+After that: deep dives on **2.3 Subnets**, **2.4 Route tables**, **2.5 Internet Gateway** and **2.6 NAT Gateway** (outbound-only internet for private servers), **2.7 Security groups, NACLs & Flow Logs** (who may talk to the orders database), **2.8 Private connectivity** (endpoints, PrivateLink, peering, Transit Gateway, VPN), **2.9 Route 53**.

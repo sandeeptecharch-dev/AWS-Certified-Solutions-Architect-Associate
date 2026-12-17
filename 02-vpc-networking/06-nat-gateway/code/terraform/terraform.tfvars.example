@@ -1,0 +1,9 @@
+# Lab 3 starting point: reproduce the "one NAT for every AZ" incident.
+# 💰 COSTS MONEY while applied: NAT ~$0.056/hour each + EIP $0.005/hour each + 2 x t3.micro.
+name                     = "shopfast-lab26"
+project                  = "shopfast-lab26"
+environment              = "dev"
+azs                      = ["ap-south-1a", "ap-south-1b"]
+nat_mode                 = "single" # then "per_az", then try "regional"
+create_test_instances    = true
+enable_gateway_endpoints = true

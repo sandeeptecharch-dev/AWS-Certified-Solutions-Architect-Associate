@@ -1,0 +1,12 @@
+# Lab 3 profile. Copy to terraform.tfvars.
+name        = "shopfast-lab25"
+environment = "dev"
+
+# COSTS MONEY while running (~$0.02 for one hour). Destroy the same day.
+create_web_server = true
+
+# Reproduce the incident: no public IP at launch
+assign_public_ip = false
+
+# Step 5 fix: set to true and apply
+attach_elastic_ip = false

@@ -18,9 +18,15 @@
 |---|---|---|---|---|
 | 2.1 | [VPC CIDR](01-vpc-cidr/notes.md) | Classful vs CIDR, base address + prefix, binary, 2^(32−prefix), 5 reserved IPs, RFC 1918, /16–/28, subnets across AZs, secondary CIDRs, EKS pod space, overlap, IPAM, IPv6 | "How do we number every server in dev, staging and prod without ever clashing?" | ✅ ready |
 | 2.2 | [VPC foundations](02-vpc-foundations/notes.md) | Route tables, Internet Gateway, NAT gateway (zonal and regional), public vs private subnets | "How do our subnets reach the internet safely?" | ✅ ready |
-| 2.3 | Security groups, NACLs & Flow Logs | Stateful vs stateless firewalls, SG referencing, VPC Flow Logs | "Who is allowed to talk to the orders database?" | next |
-| 2.4 | Private connectivity | Gateway & interface endpoints, PrivateLink, VPC peering, Transit Gateway, VPN / Direct Connect | "How do containers reach S3 without the NAT bill, and how do 20 VPCs talk?" | planned |
-| 2.5 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
+| 2.3 | [Subnets](03-subnets/notes.md) | One subnet = one AZ, sizing and the 5 reserved IPs, public / app / data tiers, IPs for containers | "Why did checkout containers fail to start in the Diwali sale?" | ✅ ready |
+| 2.4 | [Route tables](04-route-tables/notes.md) | Routes and targets, the `local` route, main table vs explicit association, longest prefix match, per-AZ app tables | "Why were orders stuck after we added a payments subnet?" | ✅ ready |
+| 2.5 | [Internet Gateway](05-internet-gateway/notes.md) | Attach, 1:1 NAT, the 4 keys for internet access, IGW vs NAT vs egress-only IGW | "Why can't customers reach our new landing page?" | ✅ ready |
+| 2.6 | [NAT Gateway](06-nat-gateway/notes.md) | Why private servers need NAT, Elastic IP, NAT in a public subnet, one NAT per AZ, regional NAT gateway (automatic vs manual), egress control, gateway endpoints to cut cost | "Why did checkout fail in all 3 AZs when one AZ had trouble?" | ✅ ready |
+| 2.7 | Security groups, NACLs & Flow Logs | Stateful vs stateless firewalls, SG referencing, VPC Flow Logs | "Who is allowed to talk to the orders database?" | next |
+| 2.8 | Private connectivity | Gateway & interface endpoints, PrivateLink, VPC peering, Transit Gateway, VPN / Direct Connect | "How do containers reach S3 without the NAT bill, and how do 20 VPCs talk?" | planned |
+| 2.9 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
+
+> 2.2 gives the big picture in one sitting. 2.3 to 2.6 are short deep dives on one building block each, with one ShopFast incident and one concrete example per lesson.
 
 ## 🗺️ The ShopFast network you will build
 
@@ -61,12 +67,36 @@ Every lesson folder has the same layout.
 │   └── code/
 │       ├── terraform/        # cidr-plan (free, no AWS calls) + ipam
 │       └── cli/              # AWS CLI scripts + Python CIDR helpers
-└── 02-vpc-foundations/       # 2.2
+├── 02-vpc-foundations/       # 2.2
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg  image-prompt.md
+│   └── code/
+│       ├── terraform/        # production-style 3-tier VPC module
+│       └── cli/              # build + cleanup scripts
+├── 03-subnets/               # 2.3
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg
+│   └── code/
+│       ├── terraform/        # 3 tiers x N AZs from one map
+│       └── cli/              # create + cleanup, subnet_ip_usage.py
+├── 04-route-tables/          # 2.4
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg
+│   └── code/
+│       ├── terraform/        # public / per-AZ app / data tables, main table locked
+│       └── cli/              # create + cleanup, route_audit.py
+├── 05-internet-gateway/      # 2.5
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg
+│   └── code/
+│       ├── terraform/        # IGW + the 4 keys, optional landing-page EC2
+│       └── cli/              # create + cleanup, internet_check.py
+└── 06-nat-gateway/           # 2.6
     ├── notes.md  labs.md  solutions.md  cheatsheet.md
-    ├── linkedin-post.md  linkedin-image.svg  image-prompt.md
+    ├── linkedin-post.md  linkedin-image.svg
     └── code/
-        ├── terraform/        # production-style 3-tier VPC module
-        └── cli/              # build + cleanup scripts
+        ├── terraform/        # nat_mode = single | per_az | regional, gateway endpoints, alarms
+        └── cli/              # Demo VPC + add NAT + test from B + cleanup, nat_audit.py, nat_cost.py
 ```
 
-`linkedin-image.png` (a ready PNG export of the SVG) also sits in each folder; it is git-ignored. Topics 2.3 to 2.5 get the same layout.
+`linkedin-image.png` (a ready PNG export of the SVG) also sits in each folder; it is git-ignored. Topics 2.7 to 2.9 get the same layout. From 2.3 on, lessons no longer include `image-prompt.md`.

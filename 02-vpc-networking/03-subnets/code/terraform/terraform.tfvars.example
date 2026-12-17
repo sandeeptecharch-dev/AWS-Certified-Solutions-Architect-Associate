@@ -1,0 +1,10 @@
+# Lab profile: 2 AZs. Copy to terraform.tfvars.
+name        = "shopfast-lab23"
+environment = "dev"
+azs         = ["ap-south-1a", "ap-south-1b"]
+
+tiers = {
+  public = { cidrs = ["10.0.0.0/24", "10.0.1.0/24"] }
+  app    = { cidrs = ["10.0.16.0/20", "10.0.32.0/20"] }
+  data   = { cidrs = ["10.0.64.0/24", "10.0.65.0/24"] }
+}

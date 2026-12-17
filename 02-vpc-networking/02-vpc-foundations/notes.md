@@ -37,7 +37,7 @@ The network is the first thing you build and the hardest thing to change later. 
 | Road signs inside the society | **Route tables** | "To reach X, go via Y" |
 | Main gate to the public road | **Internet Gateway (IGW)** | Two-way door between VPC and internet |
 | A courier desk: residents send parcels out, but strangers can't walk in | **NAT gateway** | Lets private servers call out; blocks calls in |
-| Door guard at each flat | **Security group** | Firewall on each server (lesson 2.3) |
+| Door guard at each flat | **Security group** | Firewall on each server (lesson 2.7) |
 
 The **clubhouse buildings facing the road** are public subnets. The **residential towers deep inside** are private subnets. The **bank locker room in the basement** is the data subnet.
 
@@ -72,7 +72,7 @@ The **clubhouse buildings facing the road** are public subnets. The **residentia
 - **IPv6:** AWS gives a `/56` per VPC; every IPv6 address is public, so use an **egress-only Internet Gateway** for private IPv6 subnets.
 - **IPAM (IP Address Manager):** hands out non-overlapping CIDRs across all accounts in your AWS Organization. Use it once you have more than a handful of VPCs.
 - **VPC Block Public Access:** an account-level switch that blocks IGW traffic for VPCs that should never touch the internet.
-- **DNS settings:** `enableDnsSupport` and `enableDnsHostnames` must both be `true` for private hosted zones and interface endpoints (lesson 2.4).
+- **DNS settings:** `enableDnsSupport` and `enableDnsHostnames` must both be `true` for private hosted zones and interface endpoints (lesson 2.8).
 
 ---
 
@@ -149,7 +149,7 @@ flowchart TB
 | Choice | Pick A | Pick B |
 |---|---|---|
 | Default VPC vs custom VPC | Default: quick experiments only | **Custom: anything real** (default VPC has all subnets public) |
-| One big VPC vs many VPCs | One per environment per account (prod, staging) | Hundreds of VPCs → Transit Gateway (lesson 2.4) |
+| One big VPC vs many VPCs | One per environment per account (prod, staging) | Hundreds of VPCs → Transit Gateway (lesson 2.8) |
 | `/16` vs smaller VPC | `/16` for main workloads (room to grow) | `/20`–`/22` for small shared-service VPCs, from IPAM |
 
 ---
@@ -278,7 +278,7 @@ terraform output app_subnet_ids                # feed these to ECS in module 06
 - **Lock down the default VPC** in every Region (or delete it), and turn on **VPC Block Public Access** in accounts that never need internet ingress.
 - **Lock the default security group** (remove all its rules) so nothing lands in it by accident.
 - Admin access through **SSM Session Manager**, not a bastion with SSH open to `0.0.0.0/0`.
-- **VPC Flow Logs** on every VPC (deep dive in 2.3).
+- **VPC Flow Logs** on every VPC (deep dive in 2.7).
 
 ### 📈 Scalability & high availability
 
@@ -308,7 +308,7 @@ Also: **CloudTrail** events `CreateRoute`, `ReplaceRoute`, `AttachInternetGatewa
 | Cross-AZ traffic | ~$0.01/GB each way | Keep traffic in-AZ (NAT per AZ) |
 | S3 / DynamoDB gateway endpoint | Free | Stops S3 traffic going through NAT |
 
-**ShopFast story:** containers pulled 4 TB/month of images and S3 objects through NAT. Adding the free S3 gateway endpoint plus ECR interface endpoints (lesson 2.4) cut the NAT bill by about 70%.
+**ShopFast story:** containers pulled 4 TB/month of images and S3 objects through NAT. Adding the free S3 gateway endpoint plus ECR interface endpoints (lesson 2.8) cut the NAT bill by about 70%.
 
 **Dev/test saving:** `single_nat_gateway = true`, or `enable_nat_gateway = false` and use endpoints. Destroy NATs at night with a scheduled pipeline.
 
@@ -345,7 +345,7 @@ Three exercises, with steps, expected results and cleanup: **[labs.md](labs.md)*
 ## 10. 🎤 Interview & certification questions
 
 **Q1. An EC2 instance in a subnet has a public IP but can't be reached from the internet. Security group allows port 443. What do you check?**
-> The subnet's route table: it needs `0.0.0.0/0 → igw-…`, and the IGW must be attached to the VPC. Then the NACL (lesson 2.3) and the OS firewall.
+> The subnet's route table: it needs `0.0.0.0/0 → igw-…`, and the IGW must be attached to the VPC. Then the NACL (lesson 2.7) and the OS firewall.
 
 **Q2. Private ECS tasks in three AZs must call a payment API. Design for high availability and low cost.**
 > One NAT gateway per AZ in public subnets, one route table per AZ pointing to the local NAT; or one regional NAT gateway. Add S3/DynamoDB gateway endpoints so AWS-bound traffic skips NAT.
@@ -369,6 +369,12 @@ Must-remember: **VPC = Region, subnet = AZ · public = route to IGW · NAT = out
 
 ---
 
-## ➡️ Next: 2.3 Security groups, NACLs & Flow Logs
+## ➡️ Next: deep dives on subnets, route tables and the Internet Gateway
 
-You now have roads and gates. Next you place **guards**: security groups on each ShopFast service ("only the ALB may talk to ECS, only ECS may talk to Aurora on 5432"), NACLs as subnet-level fences, and Flow Logs as the CCTV that records every connection.
+This lesson gave you the whole picture. The next three lessons slow down and take one piece at a time, each with its own ShopFast incident:
+
+- [2.3 Subnets](../03-subnets/notes.md): sizing, AZs, and the Diwali "out of IPs" outage.
+- [2.4 Route tables](../04-route-tables/notes.md): associations, the main table, longest prefix match.
+- [2.5 Internet Gateway](../05-internet-gateway/notes.md): the 4 keys for internet access.
+
+After the deep dives (2.3 to 2.6), **2.7 Security groups, NACLs & Flow Logs** places the **guards**: security groups on each ShopFast service, NACLs as subnet-level fences, and Flow Logs as the CCTV.
