@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast-lab293"
+environment = "dev"
+owner       = "your-name"
+
+# Your router's public IP. For the lab: curl -s https://checkip.amazonaws.com
+customer_gateway_ip  = "<YOUR_PUBLIC_IP>"
+customer_gateway_asn = 65020
+onprem_cidr          = "172.20.0.0/16"
+tunnel_bandwidth     = "standard" # "large" = 5 Gbps tunnels, 💰 $0.60/hour
+
+# alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:<YOUR_ACCOUNT_ID>:network-alerts"

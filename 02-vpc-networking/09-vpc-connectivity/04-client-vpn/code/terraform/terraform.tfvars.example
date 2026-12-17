@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars. REFERENCE ONLY: not deployed in this course.
+region                 = "ap-south-1"
+vpc_id                 = "vpc-<SHARED_SERVICES_VPC_ID>"
+association_subnet_ids = ["subnet-<PRIVATE_AZ_A>", "subnet-<PRIVATE_AZ_B>"]
+client_cidr            = "172.21.0.0/22"
+server_certificate_arn = "arn:aws:acm:ap-south-1:<YOUR_ACCOUNT_ID>:certificate/<CERT_ID>"
+saml_provider_arn      = "arn:aws:iam::<YOUR_ACCOUNT_ID>:saml-provider/shopfast-sso"
+
+authorization_rules = {
+  devops  = { group_id = "<DEVOPS_GROUP_ID>", cidrs = ["10.1.0.0/16", "10.100.0.0/16"] }
+  support = { group_id = "<SUPPORT_GROUP_ID>", cidrs = ["10.100.32.0/20"] }
+}
+routed_cidrs = ["10.1.0.0/16"]

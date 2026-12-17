@@ -1,0 +1,7 @@
+# Copy to backend.hcl and fill in. Create the state bucket once (versioned + encrypted)
+# before `terraform init -backend-config=backend.hcl`. See 2.2 code/terraform/README.md.
+bucket       = "shopfast-tfstate-<YOUR_ACCOUNT_ID>-ap-south-1"
+key          = "network/lab/site-to-site-vpn.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true # S3 native locking, no DynamoDB table needed

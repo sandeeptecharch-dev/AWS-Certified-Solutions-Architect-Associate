@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast-lab292"
+environment = "dev"
+owner       = "your-name"
+az_count    = 2 # attachments bill per attachment, not per AZ, so 2 AZs costs the same as 1
+
+# alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:<YOUR_ACCOUNT_ID>:network-alerts"

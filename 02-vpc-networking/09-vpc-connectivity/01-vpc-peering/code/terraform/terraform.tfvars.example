@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and adjust. Defaults already match the lab.
+region      = "ap-south-1"
+project     = "shopfast-lab291"
+environment = "dev"
+owner       = "your-name"
+
+# Add a direct prod <-> payments peering to "fix" the non-transitive problem (Lab 1, step 6):
+# peerings = {
+#   prod-shared     = { a = "prod",   b = "shared" }
+#   shared-payments = { a = "shared", b = "payments" }
+#   prod-payments   = { a = "prod",   b = "payments" }
+# }

@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars. REFERENCE ONLY: needs real Direct Connect connections.
+region             = "ap-south-1"
+transit_gateway_id = "tgw-<SHOPFAST_TGW_ID>"
+allowed_prefixes   = ["10.0.0.0/14", "10.100.0.0/16"]
+
+dx_connections = {
+  a = { connection_id = "dxcon-<LOCATION_1_ID>", vlan = 101 }
+  b = { connection_id = "dxcon-<LOCATION_2_ID>", vlan = 102 }
+}
+# BGP MD5 keys: export TF_VAR_bgp_auth_keys='{"a":"...","b":"..."}' from your secret store. Never commit them.
