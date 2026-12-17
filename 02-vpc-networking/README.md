@@ -23,8 +23,9 @@
 | 2.5 | [Internet Gateway](05-internet-gateway/notes.md) | Attach, 1:1 NAT, the 4 keys for internet access, IGW vs NAT vs egress-only IGW | "Why can't customers reach our new landing page?" | ✅ ready |
 | 2.6 | [NAT Gateway](06-nat-gateway/notes.md) | Why private servers need NAT, Elastic IP, NAT in a public subnet, one NAT per AZ, regional NAT gateway (automatic vs manual), egress control, gateway endpoints to cut cost | "Why did checkout fail in all 3 AZs when one AZ had trouble?" | ✅ ready |
 | 2.7 | Security groups, NACLs & Flow Logs | Stateful vs stateless firewalls, SG referencing, VPC Flow Logs | "Who is allowed to talk to the orders database?" | next |
-| 2.8 | Private connectivity | Gateway & interface endpoints, PrivateLink, VPC peering, Transit Gateway, VPN / Direct Connect | "How do containers reach S3 without the NAT bill, and how do 20 VPCs talk?" | planned |
-| 2.9 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
+| 2.8 | [VPC endpoints & PrivateLink](08-vpc-endpoints/notes.md) | Gateway endpoints (S3, DynamoDB, a route, free), interface endpoints (ENI + private IP, paid), AWS PrivateLink, private DNS, endpoint and bucket policies (`aws:SourceVpce`), cost vs NAT | "How do payments containers with no internet pull images, read secrets and save receipts?" | ✅ ready |
+| 2.9 | VPC peering, Transit Gateway & hybrid | VPC peering, Transit Gateway, shared endpoints, VPN / Direct Connect | "How do 20 ShopFast VPCs and the warehouse talk to each other?" | planned |
+| 2.10 | Route 53 | Hosted zones, record types, routing policies, health checks, multi-Region failover | "How does shopfast.com find the healthy Region?" | planned |
 
 > 2.2 gives the big picture in one sitting. 2.3 to 2.6 are short deep dives on one building block each, with one ShopFast incident and one concrete example per lesson.
 
@@ -91,12 +92,19 @@ Every lesson folder has the same layout.
 │   └── code/
 │       ├── terraform/        # IGW + the 4 keys, optional landing-page EC2
 │       └── cli/              # create + cleanup, internet_check.py
-└── 06-nat-gateway/           # 2.6
+├── 06-nat-gateway/           # 2.6
+│   ├── notes.md  labs.md  solutions.md  cheatsheet.md
+│   ├── linkedin-post.md  linkedin-image.svg
+│   └── code/
+│       ├── terraform/        # nat_mode = single | per_az | regional, gateway endpoints, alarms
+│       └── cli/              # Demo VPC + add NAT + test from B + cleanup, nat_audit.py, nat_cost.py
+├── (07 reserved for 2.7 Security groups, NACLs & Flow Logs)
+└── 08-vpc-endpoints/         # 2.8
     ├── notes.md  labs.md  solutions.md  cheatsheet.md
     ├── linkedin-post.md  linkedin-image.svg
     └── code/
-        ├── terraform/        # nat_mode = single | per_az | regional, gateway endpoints, alarms
-        └── cli/              # Demo VPC + add NAT + test from B + cleanup, nat_audit.py, nat_cost.py
+        ├── terraform/        # private-only VPC, S3/DynamoDB gateway endpoints + policies, interface endpoints, VPC-only bucket
+        └── cli/              # private Demo VPC + SSM endpoints + S3 gateway + test from B + cleanup, endpoint_audit.py, endpoint_cost.py
 ```
 
-`linkedin-image.png` (a ready PNG export of the SVG) also sits in each folder; it is git-ignored. Topics 2.7 to 2.9 get the same layout. From 2.3 on, lessons no longer include `image-prompt.md`.
+`linkedin-image.png` (a ready PNG export of the SVG) also sits in each folder; it is git-ignored. Topics 2.7, 2.9 and 2.10 get the same layout. 2.8 was written before 2.7, so its folder number (08) is already reserved in the reading order. From 2.3 on, lessons no longer include `image-prompt.md`.

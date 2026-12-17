@@ -149,7 +149,7 @@ flowchart TB
 | Choice | Pick A | Pick B |
 |---|---|---|
 | Default VPC vs custom VPC | Default: quick experiments only | **Custom: anything real** (default VPC has all subnets public) |
-| One big VPC vs many VPCs | One per environment per account (prod, staging) | Hundreds of VPCs → Transit Gateway (lesson 2.8) |
+| One big VPC vs many VPCs | One per environment per account (prod, staging) | Hundreds of VPCs → Transit Gateway (lesson 2.9) |
 | `/16` vs smaller VPC | `/16` for main workloads (room to grow) | `/20`–`/22` for small shared-service VPCs, from IPAM |
 
 ---

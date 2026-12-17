@@ -20,7 +20,7 @@
 | S3 address | `0.0.0.0/0`, `pl-s3` | prefix list (more specific) | **vpce-s3** |
 | `10.1.4.4` | `0.0.0.0/0` only | `/0` | **nat-a**, then dropped |
 
-**The last one is the trap.** `10.1.4.4` is a private address. The NAT sends it to the internet, where private addresses are not routed, so it never arrives. To reach the staging VPC you need a peering or Transit Gateway route (lesson 2.8).
+**The last one is the trap.** `10.1.4.4` is a private address. The NAT sends it to the internet, where private addresses are not routed, so it never arrives. To reach the staging VPC you need a peering or Transit Gateway route (lesson 2.9).
 
 ---
 

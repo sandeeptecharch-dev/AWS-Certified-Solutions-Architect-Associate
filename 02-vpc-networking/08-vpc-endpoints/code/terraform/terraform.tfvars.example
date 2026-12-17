@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars. Lab defaults keep interface endpoints in ONE AZ to save money.
+region               = "ap-south-1"
+name                 = "shopfast-lab28"
+vpc_cidr             = "10.0.0.0/16"
+azs                  = ["ap-south-1a", "ap-south-1b"]
+endpoint_az_count    = 1
+interface_services   = ["ssm", "ssmmessages", "ec2messages", "logs"]
+create_test_instance = true
+
+# Production (shopfast-prod) would look like:
+# name               = "shopfast-prod"
+# azs                = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+# endpoint_az_count  = 3
+# interface_services = ["ssm", "ssmmessages", "ec2messages", "logs", "monitoring",
+#                       "ecr.api", "ecr.dkr", "secretsmanager", "kms", "sts", "kinesis-streams"]
+# create_test_instance  = false
+# force_destroy_buckets = false
+# alarm_sns_topic_arn   = "arn:aws:sns:ap-south-1:<YOUR_ACCOUNT_ID>:shopfast-network-alerts"
