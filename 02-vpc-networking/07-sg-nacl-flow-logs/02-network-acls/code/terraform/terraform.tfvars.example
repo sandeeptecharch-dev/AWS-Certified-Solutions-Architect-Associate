@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast"
+environment = "prod"
+owner       = "your-name"
+
+# Two AZs are enough for a lab:
+# subnets = {
+#   "ap-south-1a" = { public = "10.0.0.0/24", app = "10.0.16.0/20", data = "10.0.64.0/24" }
+#   "ap-south-1b" = { public = "10.0.1.0/24", app = "10.0.32.0/20", data = "10.0.65.0/24" }
+# }
+
+# During an attack, add the offending range and apply (takes seconds):
+# blocked_cidrs = ["203.0.113.0/24", "198.51.100.0/24"]

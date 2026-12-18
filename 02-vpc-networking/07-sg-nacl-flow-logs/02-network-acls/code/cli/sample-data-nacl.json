@@ -1,0 +1,13 @@
+{
+  "name": "shopfast-data-nacl (BROKEN: the 11 PM change)",
+  "inbound": [
+    {"rule": 100, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.16.0/20", "action": "allow"},
+    {"rule": 110, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.32.0/20", "action": "allow"},
+    {"rule": 120, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.48.0/20", "action": "allow"}
+  ],
+  "outbound": [
+    {"rule": 100, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.16.0/20", "action": "allow"},
+    {"rule": 110, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.32.0/20", "action": "allow"},
+    {"rule": 120, "protocol": "tcp", "from": 5432, "to": 5432, "cidr": "10.0.48.0/20", "action": "allow"}
+  ]
+}

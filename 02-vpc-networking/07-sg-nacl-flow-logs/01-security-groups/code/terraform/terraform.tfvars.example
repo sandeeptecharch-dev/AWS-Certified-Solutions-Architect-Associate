@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast"
+environment = "prod"
+owner       = "your-name"
+
+# Put the SGs in an existing VPC (for example the one from 2.2). Leave unset to create a free lab VPC.
+# vpc_id = "vpc-0prod1111aaaa"
+
+# Lab without CloudFront in front of the ALB:
+# alb_ingress_from_cloudfront_only = false
+
+# Fully private app (no internet, only VPC endpoints):
+# app_internet_https = false

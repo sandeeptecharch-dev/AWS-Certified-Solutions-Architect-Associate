@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast"
+environment = "prod"
+owner       = "your-name"
+
+# Log an existing VPC (for example the one from 2.2). Leave unset to create a free lab VPC.
+# vpc_id = "vpc-0prod1111aaaa"
+
+# Get the alarm by e-mail (confirm the subscription mail from AWS):
+# alarm_email = "oncall@example.com"
+
+# Cheaper, coarser records for dev:
+# aggregation_interval = 600
+# cwl_retention_days   = 7
+# s3_expire_after_days = 30
