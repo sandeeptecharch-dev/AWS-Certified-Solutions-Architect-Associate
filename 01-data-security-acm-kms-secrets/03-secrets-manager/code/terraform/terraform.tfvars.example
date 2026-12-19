@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars.
+region         = "ap-south-1"
+environment    = "lab"
+service        = "orders"
+db_username    = "orders_app"
+secret_version = 1        # bump to 2, 3... to write a new random password
+
+# Reuse the key from 11.1.2 (its key policy must allow this reader role), or leave null for a dedicated key
+# kms_key_arn = "arn:aws:kms:ap-south-1:<YOUR_ACCOUNT_ID>:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+
+recovery_window_in_days = 7
+# replica_region = "ap-southeast-1"   # 💰 +$0.40/month

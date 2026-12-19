@@ -1,0 +1,16 @@
+[
+  {"DomainName": "shopfast.com", "Region": "us-east-1", "Type": "AMAZON_ISSUED",
+   "NotAfter": "2027-05-20T23:59:59+00:00", "InUseBy": ["arn:aws:cloudfront::111122223333:distribution/E2ABCDEF123456"],
+   "DomainValidationOptions": [{"ValidationMethod": "DNS"}]},
+  {"DomainName": "api.shopfast.com", "Region": "ap-south-1", "Type": "IMPORTED",
+   "NotAfter": "2027-01-08T00:00:00+00:00", "InUseBy": ["arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/shopfast-alb/0123456789abcdef"]},
+  {"DomainName": "admin.shopfast.com", "Region": "ap-south-1", "Type": "AMAZON_ISSUED",
+   "NotAfter": "2027-01-25T23:59:59+00:00", "InUseBy": ["arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/shopfast-admin/0fedcba987654321"],
+   "DomainValidationOptions": [{"ValidationMethod": "DNS"}]},
+  {"DomainName": "old-promo.shopfast.com", "Region": "ap-south-1", "Type": "AMAZON_ISSUED",
+   "NotAfter": "2027-04-02T23:59:59+00:00", "InUseBy": [],
+   "DomainValidationOptions": [{"ValidationMethod": "DNS"}]},
+  {"DomainName": "partners.shopfast.com", "Region": "ap-south-1", "Type": "AMAZON_ISSUED",
+   "NotAfter": "2027-06-11T23:59:59+00:00", "InUseBy": ["arn:aws:elasticloadbalancing:ap-south-1:111122223333:loadbalancer/app/shopfast-partners/0aa11bb22cc33dd4"],
+   "DomainValidationOptions": [{"ValidationMethod": "EMAIL"}]}
+]
