@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars.
+region         = "ap-south-1"
+environment    = "lab"
+bucket_purpose = "images"
+
+# Optional: SSE-KMS with the customer managed key from lesson 11.1
+# kms_key_arn = "arn:aws:kms:ap-south-1:<YOUR_ACCOUNT_ID>:key/<KEY_ID>"
+
+versioning    = true
+force_destroy = true # lab only; keep false in prod

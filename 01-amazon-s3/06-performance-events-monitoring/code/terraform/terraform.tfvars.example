@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars.
+region                 = "ap-south-1"
+environment            = "lab"
+upload_prefix          = "images/uploads/"
+upload_suffix          = ".jpg"
+large_upload_bytes     = 20971520
+enable_request_metrics = false # true costs ~$0.30/metric/month (about 16 metrics per filter)
+# alarm_sns_topic_arn  = "arn:aws:sns:ap-south-1:<YOUR_ACCOUNT_ID>:shopfast-alerts"
+force_destroy = true # lab only

@@ -1,0 +1,10 @@
+[
+  {"name": "shopfast-prod-web-111122223333-ap-south-1", "bpa": [true, true, true, true], "ownership": "BucketOwnerEnforced",
+   "encryption": "AES256", "bucket_key": false, "policy_is_public": false, "tls_only": true, "versioning": "Enabled"},
+  {"name": "shopfast-prod-invoices-111122223333-ap-south-1", "bpa": [true, true, true, true], "ownership": "BucketOwnerEnforced",
+   "encryption": "aws:kms", "bucket_key": true, "policy_is_public": false, "tls_only": true, "versioning": "Enabled"},
+  {"name": "shopfast-temp-share-for-auditor", "bpa": [false, false, false, false], "ownership": "ObjectWriter",
+   "encryption": "AES256", "bucket_key": false, "policy_is_public": true, "tls_only": false, "versioning": "Disabled"},
+  {"name": "shopfast-dev-exports", "bpa": [true, true, true, true], "ownership": "BucketOwnerEnforced",
+   "encryption": "aws:kms", "bucket_key": false, "policy_is_public": false, "tls_only": false, "versioning": "Suspended"}
+]

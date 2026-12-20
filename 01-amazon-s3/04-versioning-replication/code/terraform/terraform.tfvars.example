@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars.
+region                = "ap-south-1"
+dr_region             = "ap-southeast-1"
+environment           = "lab"
+replica_storage_class = "STANDARD_IA"
+enable_rtc            = false # true = 15-minute SLA, +$0.015/GB
+
+create_backup_vault = false
+object_lock_mode    = "GOVERNANCE" # NEVER COMPLIANCE in a lab
+object_lock_days    = 1
+
+force_destroy = true # lab only

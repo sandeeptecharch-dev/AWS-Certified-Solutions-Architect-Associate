@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars. Use ROLE ARNs that already exist.
+region      = "ap-south-1"
+environment = "lab"
+kms_key_arn = "arn:aws:kms:ap-south-1:<YOUR_ACCOUNT_ID>:key/<KEY_ID>"
+
+writer_role_arns  = ["arn:aws:iam::<YOUR_ACCOUNT_ID>:role/orders-api-task"]
+reader_role_arns  = ["arn:aws:iam::<YOUR_ACCOUNT_ID>:role/invoice-download-lambda"]
+finance_role_arns = ["arn:aws:iam::<YOUR_ACCOUNT_ID>:role/finance-analyst"]
+# Keep your own admin/SSO role here or you will lock yourself out of the objects:
+admin_role_arns = ["arn:aws:iam::<YOUR_ACCOUNT_ID>:role/aws-reserved/sso.amazonaws.com/*AdministratorAccess*"]
+
+force_destroy = true # lab only

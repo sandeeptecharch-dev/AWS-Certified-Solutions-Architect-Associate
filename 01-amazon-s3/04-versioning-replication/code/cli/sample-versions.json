@@ -1,0 +1,12 @@
+{
+  "Versions": [
+    {"Key": "images/products/1042/front-800.webp", "VersionId": "v1-1042-aaaaaaaaaaaa", "IsLatest": false, "LastModified": "2026-12-01T10:00:00Z", "Size": 186112},
+    {"Key": "images/products/1043/front-800.webp", "VersionId": "v1-1043-bbbbbbbbbbbb", "IsLatest": false, "LastModified": "2026-12-01T10:00:00Z", "Size": 172044},
+    {"Key": "images/products/0007/old-banner.webp", "VersionId": "v1-0007-cccccccccccc", "IsLatest": false, "LastModified": "2026-10-01T10:00:00Z", "Size": 90000}
+  ],
+  "DeleteMarkers": [
+    {"Key": "images/products/1042/front-800.webp", "VersionId": "dm-1042-xxxxxxxxxxxx", "IsLatest": true, "LastModified": "2026-12-20T18:10:00Z"},
+    {"Key": "images/products/1043/front-800.webp", "VersionId": "dm-1043-yyyyyyyyyyyy", "IsLatest": true, "LastModified": "2026-12-20T18:10:01Z"},
+    {"Key": "images/products/0007/old-banner.webp", "VersionId": "dm-0007-zzzzzzzzzzzz", "IsLatest": true, "LastModified": "2026-11-02T09:00:00Z"}
+  ]
+}

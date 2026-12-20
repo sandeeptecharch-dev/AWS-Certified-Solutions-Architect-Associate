@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars.
+region                      = "ap-south-1"
+environment                 = "lab"
+log_retention_days          = 2555
+noncurrent_versions_to_keep = 3
+enable_it_archive_tiers     = false
+force_destroy               = true # lab only

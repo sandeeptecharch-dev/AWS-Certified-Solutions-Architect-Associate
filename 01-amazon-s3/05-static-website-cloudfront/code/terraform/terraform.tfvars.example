@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars.
+region      = "ap-south-1"
+environment = "lab"
+price_class = "PriceClass_200" # includes India edge locations
+
+# Custom domain (optional): certificate MUST be in us-east-1
+# domain_aliases      = ["shopfast.com", "www.shopfast.com"]
+# acm_certificate_arn = "arn:aws:acm:us-east-1:<YOUR_ACCOUNT_ID>:certificate/<CERT_ID>"
+
+force_destroy = true # lab only

@@ -1,0 +1,6 @@
+/* ShopFast landing page styles. The hash in the file name changes on every build. */
+body { margin: 0; font-family: system-ui, sans-serif; background: #0b1a33; color: #e6ecf5; }
+header { padding: 48px 24px; text-align: center; }
+h1 { font-size: 48px; margin: 0; } h1 span { color: #ff9f1c; }
+.deal { margin: 24px auto; max-width: 520px; padding: 24px; border-radius: 16px; background: #13284d; border: 2px solid #2ec4b6; }
+.version { opacity: .6; font-size: 14px; }

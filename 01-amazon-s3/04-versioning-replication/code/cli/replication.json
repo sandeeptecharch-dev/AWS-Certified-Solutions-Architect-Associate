@@ -1,0 +1,16 @@
+{
+  "Role": "arn:aws:iam::<YOUR_ACCOUNT_ID>:role/shopfast-lab41-replication",
+  "Rules": [
+    {
+      "ID": "images-to-singapore",
+      "Status": "Enabled",
+      "Priority": 1,
+      "Filter": { "Prefix": "images/" },
+      "DeleteMarkerReplication": { "Status": "Enabled" },
+      "Destination": {
+        "Bucket": "arn:aws:s3:::<REPLICA_BUCKET>",
+        "StorageClass": "STANDARD_IA"
+      }
+    }
+  ]
+}
