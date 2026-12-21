@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+environment = "lab" # "lab" lets terraform destroy remove the bucket; prod adds a no-delete bucket policy
+trail_name  = "shopfast-audit"
+
+# Org trail: run from the management account (or delegated admin) and set the org ID.
+is_organization_trail = false
+organization_id       = ""
+
+create_kms_key     = true # 💰 $1/month
+log_retention_days = 2557 # ~7 years
+glacier_after_days = 90
+enable_object_lock = false # true in prod (only at bucket creation)
+
+# 💰 $0.10 per 100,000 data events. Writes/deletes only on the invoices bucket:
+data_event_bucket_arns = [] # ["arn:aws:s3:::shopfast-prod-invoices-<YOUR_ACCOUNT_ID>"]
+
+enable_insights = false # 💰 $0.35 per 100,000 management events analysed, per insight type
+alert_email     = ""    # "security-oncall@example.com"

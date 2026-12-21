@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+environment = "lab"
+
+# Most accounts already have AWSServiceRoleForConfig. Check:
+#   aws iam get-role --role-name AWSServiceRoleForConfig
+create_service_linked_role = true
+
+# Lab: a few types (cents). Prod: true, and include_global_resources = true in ONE Region only.
+record_all_resource_types = false
+include_global_resources  = false
+daily_resource_types      = [] # prod example: ["AWS::EC2::NetworkInterface"]
+
+required_tags      = ["Project", "Environment"]
+auto_remediate_ssh = true
+alert_email        = "" # "security-oncall@example.com"

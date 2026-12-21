@@ -1,0 +1,22 @@
+# Copy to terraform.tfvars and adjust.
+region       = "ap-south-1"
+environment  = "lab"
+service_name = "orders-api"
+
+# 11.1 customer managed key (alias/shopfast-data). Leave "" to use the free AWS managed aws/ssm key.
+kms_key_arn = ""
+
+# Set false if Session Manager preferences were already saved in the console (or import them).
+manage_session_preferences = true
+
+# Turn on only after reading 01-systems-manager/notes.md (affects EVERY EC2 instance in the Region).
+enable_default_host_management = false
+
+patch_group                 = "shopfast-al2023"
+patch_approve_after_days    = 7
+maintenance_window_cron     = "cron(0 2 ? * SUN *)"
+maintenance_window_timezone = "Asia/Kolkata"
+
+# 💰 optional t3.micro (~$0.0112/hour outside the free tier). Subnet needs a path to the SSM endpoints.
+create_lab_instance = false
+lab_subnet_id       = "subnet-<PUBLIC_SUBNET_ID>"

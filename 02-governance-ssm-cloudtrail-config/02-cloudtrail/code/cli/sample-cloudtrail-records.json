@@ -1,0 +1,82 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:41:07Z", "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin", "awsRegion": "ap-south-1", "sourceIPAddress": "103.21.58.77",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0", "eventType": "AwsConsoleSignIn",
+      "userIdentity": {"type": "IAMUser", "arn": "arn:aws:iam::<YOUR_ACCOUNT_ID>:user/vendor-payments-dev", "userName": "vendor-payments-dev"},
+      "responseElements": {"ConsoleLogin": "Success"}, "additionalEventData": {"MFAUsed": "No"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:43:52Z", "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress", "awsRegion": "ap-south-1", "sourceIPAddress": "103.21.58.77",
+      "userAgent": "AWS Internal", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "IAMUser", "arn": "arn:aws:iam::<YOUR_ACCOUNT_ID>:user/vendor-payments-dev", "userName": "vendor-payments-dev"},
+      "requestParameters": {"groupId": "sg-0payments0123456", "ipPermissions": {"items": [
+        {"ipProtocol": "tcp", "fromPort": 22, "toPort": 22, "ipRanges": {"items": [{"cidrIp": "0.0.0.0/0", "description": "debug temp"}]}}]}}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:44:30Z", "eventSource": "config.amazonaws.com",
+      "eventName": "StopConfigurationRecorder", "awsRegion": "ap-south-1", "sourceIPAddress": "103.21.58.77",
+      "userAgent": "aws-cli/2.31.4 Python/3.13 Windows/10", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "IAMUser", "arn": "arn:aws:iam::<YOUR_ACCOUNT_ID>:user/vendor-payments-dev", "userName": "vendor-payments-dev"},
+      "requestParameters": {"configurationRecorderName": "default"},
+      "errorCode": "AccessDenied", "errorMessage": "User is not authorized to perform config:StopConfigurationRecorder with an explicit deny in a service control policy"
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:45:11Z", "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging", "awsRegion": "ap-south-1", "sourceIPAddress": "103.21.58.77",
+      "userAgent": "aws-cli/2.31.4 Python/3.13 Windows/10", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "IAMUser", "arn": "arn:aws:iam::<YOUR_ACCOUNT_ID>:user/vendor-payments-dev", "userName": "vendor-payments-dev"},
+      "requestParameters": {"name": "arn:aws:cloudtrail:ap-south-1:<YOUR_ACCOUNT_ID>:trail/shopfast-audit"},
+      "errorCode": "AccessDenied", "errorMessage": "explicit deny in a service control policy"
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:46:40Z", "eventSource": "ssm.amazonaws.com",
+      "eventName": "StartAutomationExecution", "awsRegion": "ap-south-1", "sourceIPAddress": "config.amazonaws.com",
+      "userAgent": "config.amazonaws.com", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "AssumedRole", "arn": "arn:aws:sts::<YOUR_ACCOUNT_ID>:assumed-role/AWSServiceRoleForConfig/AwsConfigRemediation",
+        "sessionContext": {"sessionIssuer": {"userName": "AWSServiceRoleForConfig"}}},
+      "requestParameters": {"documentName": "AWS-DisableIncomingSSHOnPort22", "target": "sg-0payments0123456"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:46:52Z", "eventSource": "ec2.amazonaws.com",
+      "eventName": "RevokeSecurityGroupIngress", "awsRegion": "ap-south-1", "sourceIPAddress": "ssm.amazonaws.com",
+      "userAgent": "ssm.amazonaws.com", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "AssumedRole", "arn": "arn:aws:sts::<YOUR_ACCOUNT_ID>:assumed-role/shopfast-prod-config-remediation/AutomationSession",
+        "sessionContext": {"sessionIssuer": {"userName": "shopfast-prod-config-remediation"}}},
+      "requestParameters": {"groupId": "sg-0payments0123456"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-19T20:52:03Z", "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey", "awsRegion": "us-east-1", "sourceIPAddress": "103.21.58.77",
+      "userAgent": "aws-cli/2.31.4 Python/3.13 Windows/10", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "IAMUser", "arn": "arn:aws:iam::<YOUR_ACCOUNT_ID>:user/vendor-payments-dev", "userName": "vendor-payments-dev"},
+      "requestParameters": {"userName": "vendor-payments-dev"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-20T03:10:15Z", "eventSource": "ssm.amazonaws.com",
+      "eventName": "StartSession", "awsRegion": "ap-south-1", "sourceIPAddress": "49.36.12.8",
+      "userAgent": "aws-cli/2.31.4 md/command#ssm.start-session", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "AssumedRole", "arn": "arn:aws:sts::<YOUR_ACCOUNT_ID>:assumed-role/AWSReservedSSO_SecurityResponder_1a2b3c/priya@shopfast.example",
+        "sessionContext": {"sessionIssuer": {"userName": "AWSReservedSSO_SecurityResponder_1a2b3c"}}},
+      "requestParameters": {"target": "i-0a1b2c3d4e5f60001"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-20T03:12:44Z", "eventSource": "iam.amazonaws.com",
+      "eventName": "UpdateAccessKey", "awsRegion": "us-east-1", "sourceIPAddress": "49.36.12.8",
+      "userAgent": "console.amazonaws.com", "eventType": "AwsApiCall",
+      "userIdentity": {"type": "AssumedRole", "arn": "arn:aws:sts::<YOUR_ACCOUNT_ID>:assumed-role/AWSReservedSSO_SecurityResponder_1a2b3c/priya@shopfast.example",
+        "sessionContext": {"sessionIssuer": {"userName": "AWSReservedSSO_SecurityResponder_1a2b3c"}}},
+      "requestParameters": {"userName": "vendor-payments-dev", "status": "Inactive"}
+    },
+    {
+      "eventVersion": "1.11", "eventTime": "2026-12-20T03:20:00Z", "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValue", "awsRegion": "ap-south-1", "sourceIPAddress": "ecs-tasks.amazonaws.com",
+      "userAgent": "aws-sdk-java/2.29", "eventType": "AwsApiCall", "readOnly": true,
+      "userIdentity": {"type": "AssumedRole", "arn": "arn:aws:sts::<YOUR_ACCOUNT_ID>:assumed-role/orders-api-task/7f3c9a1e",
+        "sessionContext": {"sessionIssuer": {"userName": "orders-api-task"}}},
+      "requestParameters": {"secretId": "prod/orders/aurora"}
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "rules": [
+    {"rule": "shopfast-restricted-ssh", "compliance": "NON_COMPLIANT", "nonCompliant": [
+      {"resourceType": "AWS::EC2::SecurityGroup", "resourceId": "sg-0payments0123456", "annotation": "0.0.0.0/0 on port 22"}]},
+    {"rule": "shopfast-s3-bucket-public-read-prohibited", "compliance": "COMPLIANT", "nonCompliant": []},
+    {"rule": "shopfast-s3-bucket-ssl-requests-only", "compliance": "NON_COMPLIANT", "nonCompliant": [
+      {"resourceType": "AWS::S3::Bucket", "resourceId": "shopfast-marketing-banners"}]},
+    {"rule": "shopfast-encrypted-volumes", "compliance": "NON_COMPLIANT", "nonCompliant": [
+      {"resourceType": "AWS::EC2::Volume", "resourceId": "vol-0legacy00000000a"},
+      {"resourceType": "AWS::EC2::Volume", "resourceId": "vol-0legacy00000000b"}]},
+    {"rule": "shopfast-ec2-imdsv2-check", "compliance": "COMPLIANT", "nonCompliant": []},
+    {"rule": "shopfast-ec2-instance-managed-by-systems-manager", "compliance": "NON_COMPLIANT", "nonCompliant": [
+      {"resourceType": "AWS::EC2::Instance", "resourceId": "i-0a1b2c3d4e5f60003"}]},
+    {"rule": "shopfast-cloudtrail-enabled", "compliance": "COMPLIANT", "nonCompliant": []},
+    {"rule": "shopfast-multi-region-cloudtrail-enabled", "compliance": "COMPLIANT", "nonCompliant": []},
+    {"rule": "shopfast-cloud-trail-log-file-validation-enabled", "compliance": "COMPLIANT", "nonCompliant": []},
+    {"rule": "shopfast-required-tags", "compliance": "NON_COMPLIANT", "nonCompliant": [
+      {"resourceType": "AWS::EC2::Instance", "resourceId": "i-0a1b2c3d4e5f60003"},
+      {"resourceType": "AWS::S3::Bucket", "resourceId": "shopfast-marketing-banners"},
+      {"resourceType": "AWS::EC2::SecurityGroup", "resourceId": "sg-0temp9999999999"}]}
+  ]
+}
