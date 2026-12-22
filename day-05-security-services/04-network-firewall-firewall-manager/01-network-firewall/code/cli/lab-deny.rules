@@ -1,0 +1,2 @@
+drop udp $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB114 outbound UDP blocked"; flow:to_server; sid:1149001; rev:1;)
+drop tcp $HOME_NET any -> $EXTERNAL_NET !443 (msg:"LAB114 outbound port is not 443"; flow:to_server; sid:1149002; rev:1;)

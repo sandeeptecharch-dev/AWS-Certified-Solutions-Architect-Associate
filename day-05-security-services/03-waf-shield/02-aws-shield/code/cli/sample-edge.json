@@ -1,0 +1,12 @@
+{
+  "distributions": [
+    {"name": "www.shopfast.example", "web_acl": "shopfast-prod-edge"},
+    {"name": "diwali-offers.shopfast.example", "web_acl": ""}
+  ],
+  "load_balancers": [
+    {"name": "shopfast-prod-api", "scheme": "internet-facing", "web_acl": "", "allowed_sources": ["0.0.0.0/0"], "header_lock": false},
+    {"name": "shopfast-partner-api", "scheme": "internet-facing", "web_acl": "shopfast-partner", "allowed_sources": ["0.0.0.0/0"], "header_lock": false},
+    {"name": "shopfast-staging", "scheme": "internet-facing", "web_acl": "", "allowed_sources": ["pl-0cloudfront000001"], "header_lock": false},
+    {"name": "shopfast-orders-internal", "scheme": "internal", "web_acl": "", "allowed_sources": ["10.0.0.0/16"], "header_lock": false}
+  ]
+}

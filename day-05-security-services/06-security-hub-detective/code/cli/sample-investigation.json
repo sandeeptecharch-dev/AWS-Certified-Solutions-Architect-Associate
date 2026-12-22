@@ -1,0 +1,113 @@
+{
+  "Investigation": {
+    "GraphArn": "arn:aws:detective:ap-south-1:111122223333:graph:0123456789abcdef0123456789abcdef",
+    "InvestigationId": "000000000000000000001",
+    "EntityArn": "arn:aws:iam::111122223333:role/shopfast-image-resizer-role",
+    "EntityType": "IAM_ROLE",
+    "CreatedTime": "2026-12-18T20:31:00+00:00",
+    "ScopeStartTime": "2026-12-17T20:00:00+00:00",
+    "ScopeEndTime": "2026-12-18T20:30:00+00:00",
+    "Status": "SUCCESSFUL",
+    "Severity": "CRITICAL",
+    "State": "ACTIVE"
+  },
+  "Indicators": [
+    {
+      "IndicatorType": "FLAGGED_IP_ADDRESS",
+      "IndicatorDetail": {
+        "FlaggedIpAddressDetail": {
+          "IpAddress": "198.51.100.23",
+          "Reason": "AWS_THREAT_INTELLIGENCE"
+        }
+      }
+    },
+    {
+      "IndicatorType": "NEW_GEOLOCATION",
+      "IndicatorDetail": {
+        "NewGeolocationDetail": {
+          "Location": "Example City, Example Country",
+          "IpAddress": "198.51.100.23",
+          "IsNewForEntireAccount": true
+        }
+      }
+    },
+    {
+      "IndicatorType": "NEW_ASO",
+      "IndicatorDetail": {
+        "NewAsoDetail": {
+          "Aso": "EXAMPLE-HOSTING-LTD",
+          "IsNewForEntireAccount": true
+        }
+      }
+    },
+    {
+      "IndicatorType": "NEW_USER_AGENT",
+      "IndicatorDetail": {
+        "NewUserAgentDetail": {
+          "UserAgent": "aws-cli/2.x (attacker laptop)",
+          "IsNewForEntireAccount": false
+        }
+      }
+    },
+    {
+      "IndicatorType": "TTP_OBSERVED",
+      "IndicatorDetail": {
+        "TTPsObservedDetail": {
+          "Tactic": "Discovery",
+          "Technique": "Cloud Infrastructure Discovery",
+          "Procedure": "Listed identities and buckets",
+          "IpAddress": "198.51.100.23",
+          "APIName": "ListBuckets",
+          "APISuccessCount": 14,
+          "APIFailureCount": 0
+        }
+      }
+    },
+    {
+      "IndicatorType": "TTP_OBSERVED",
+      "IndicatorDetail": {
+        "TTPsObservedDetail": {
+          "Tactic": "Discovery",
+          "Technique": "Cloud Storage Object Discovery",
+          "Procedure": "Read the policy of the invoices bucket",
+          "IpAddress": "198.51.100.23",
+          "APIName": "GetBucketPolicy",
+          "APISuccessCount": 6,
+          "APIFailureCount": 0
+        }
+      }
+    },
+    {
+      "IndicatorType": "TTP_OBSERVED",
+      "IndicatorDetail": {
+        "TTPsObservedDetail": {
+          "Tactic": "Persistence",
+          "Technique": "Create Account",
+          "Procedure": "Tried to create an IAM user",
+          "IpAddress": "198.51.100.23",
+          "APIName": "CreateUser",
+          "APISuccessCount": 0,
+          "APIFailureCount": 9
+        }
+      }
+    },
+    {
+      "IndicatorType": "RELATED_FINDING",
+      "IndicatorDetail": {
+        "RelatedFindingDetail": {
+          "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/example/finding/example1",
+          "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+          "IpAddress": "198.51.100.23"
+        }
+      }
+    },
+    {
+      "IndicatorType": "RELATED_FINDING_GROUP",
+      "IndicatorDetail": {
+        "RelatedFindingGroupDetail": {
+          "Id": "example-finding-group-1"
+        }
+      }
+    }
+  ]
+}

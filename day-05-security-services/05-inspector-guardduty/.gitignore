@@ -1,0 +1,6 @@
+# Lab state and downloaded findings (they contain account IDs)
+.lab115.env
+.findings.json*
+.ecr-scanning-before.json
+# Lambda package built by Terraform
+.build/

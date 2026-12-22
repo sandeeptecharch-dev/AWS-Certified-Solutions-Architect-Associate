@@ -1,0 +1,4 @@
+api.razorpay.com
+registry.npmjs.org
+.github.com
+.ap-south-1.amazonaws.com

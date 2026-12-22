@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars. IDs come from lesson 2.9 (terraform output attachment_ids).
+transit_gateway_id   = "tgw-0a1b2c3d4e5f67890"
+egress_attachment_id = "tgw-attach-0aaaaaaaaaaaaaaa0"
+
+spokes = {
+  prod     = { cidr = "10.0.0.0/16", attachment_id = "tgw-attach-0aaaaaaaaaaaaaaa1" }
+  staging  = { cidr = "10.1.0.0/16", attachment_id = "tgw-attach-0aaaaaaaaaaaaaaa2" }
+  dev      = { cidr = "10.2.0.0/16", attachment_id = "tgw-attach-0aaaaaaaaaaaaaaa3" }
+  payments = { cidr = "10.3.0.0/16", attachment_id = "tgw-attach-0aaaaaaaaaaaaaaa4" }
+}
+
+cutover     = false # build first, test, then set true in a change window
+alert_email = "oncall@shopfast.example"

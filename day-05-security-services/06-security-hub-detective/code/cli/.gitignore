@@ -1,0 +1,4 @@
+# Lab state and generated files: they contain your account ID. Never commit them.
+.lab116.env
+.findings.json
+.archive.json

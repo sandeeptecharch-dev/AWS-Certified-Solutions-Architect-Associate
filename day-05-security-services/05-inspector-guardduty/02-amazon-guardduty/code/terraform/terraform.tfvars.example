@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast-lab115"
+environment = "lab"
+
+# 💰 Each plan is billed after its own 30-day free trial.
+# prod: ["S3_DATA_EVENTS", "EKS_AUDIT_LOGS", "EBS_MALWARE_PROTECTION", "RDS_LOGIN_EVENTS", "LAMBDA_NETWORK_LOGS"]
+protection_plans   = ["S3_DATA_EVENTS", "EBS_MALWARE_PROTECTION"]
+runtime_monitoring = false # prod: true
+
+alert_min_severity = 7
+alert_email        = "" # "security-oncall@example.com"
+
+# Keep true until you have read the responder's logs for a few weeks.
+responder_dry_run  = true
+quarantine_vpc_ids = [] # ["vpc-0abc123def4567890"]
+
+findings_retention_days = 365
+force_destroy_bucket    = false # true only in a lab

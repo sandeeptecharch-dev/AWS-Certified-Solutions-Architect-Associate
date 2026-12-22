@@ -1,0 +1,8 @@
+# Lab state and generated files: never commit
+.lab114.env
+.deny.json
+.allow.json
+.policy.json
+.tests.json
+alerts.json
+__pycache__/

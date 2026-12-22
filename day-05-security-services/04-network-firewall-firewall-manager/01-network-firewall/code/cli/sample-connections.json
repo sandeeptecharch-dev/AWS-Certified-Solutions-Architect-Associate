@@ -1,0 +1,11 @@
+[
+  {"who": "orders-api", "src": "10.0.16.25", "dst": "198.51.100.10", "proto": "tcp", "port": 443, "sni": "api.razorpay.com"},
+  {"who": "ci-runner", "src": "10.0.32.14", "dst": "198.51.100.20", "proto": "tcp", "port": 443, "sni": "codeload.github.com"},
+  {"who": "reviews-service", "src": "10.0.48.77", "dst": "203.0.113.66", "proto": "tcp", "port": 443, "sni": "cdn-metrics-sync.example"},
+  {"who": "reviews-service", "src": "10.0.48.77", "dst": "203.0.113.66", "proto": "tcp", "port": 4444},
+  {"who": "reviews-service", "src": "10.0.48.77", "dst": "203.0.113.53", "proto": "udp", "port": 53},
+  {"who": "orders-api", "src": "10.0.16.25", "dst": "10.3.16.10", "proto": "tcp", "port": 443, "sni": "payments.shopfast.internal"},
+  {"who": "dev-laptop-vm", "src": "10.2.16.9", "dst": "10.3.16.10", "proto": "tcp", "port": 443, "sni": "payments.shopfast.internal"},
+  {"who": "email-worker", "src": "10.0.16.90", "dst": "198.51.100.40", "proto": "tcp", "port": 443, "sni": "api.sendgrid.com"},
+  {"who": "reviews-service", "src": "10.0.48.77", "dst": "203.0.113.66", "proto": "tcp", "port": 443, "sni": "github.com", "real_owner": "the attacker"}
+]

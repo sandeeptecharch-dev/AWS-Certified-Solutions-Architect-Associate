@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+environment = "lab"
+
+# 💰 Each standard adds checks ($0.001 each after the trial) and needs AWS Config recording.
+standards = {
+  fsbp = "aws-foundational-security-best-practices/v/1.0.0"
+}
+
+aggregate_regions = [] # prod example: ["ap-southeast-1"]
+critical_apps     = ["payments", "orders-api"]
+
+# 💰 Paid after a 30-day trial. Read the cost section in notes.md first.
+enable_detective  = false
+enable_essentials = false
+
+alert_email = "" # "security-oncall@example.com"

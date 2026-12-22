@@ -1,0 +1,6 @@
+# Priority 100: things nobody may do. Strict order = top to bottom. Every sid must be unique.
+# flow:to_server = look at the side that STARTED the connection, so replies are never matched.
+drop ip $NONPROD any -> $PROTECTED any (msg:"SHOPFAST nonprod to prod or payments"; flow:to_server; sid:1140001; rev:1;)
+drop udp $HOME_NET any -> $EXTERNAL_NET 443 (msg:"SHOPFAST QUIC blocked, use TLS over TCP"; flow:to_server; sid:1140002; rev:1;)
+drop udp $HOME_NET any -> $EXTERNAL_NET any (msg:"SHOPFAST outbound UDP blocked"; flow:to_server; sid:1140003; rev:1;)
+drop tcp $HOME_NET any -> $EXTERNAL_NET !443 (msg:"SHOPFAST outbound port is not 443"; flow:to_server; sid:1140004; rev:1;)

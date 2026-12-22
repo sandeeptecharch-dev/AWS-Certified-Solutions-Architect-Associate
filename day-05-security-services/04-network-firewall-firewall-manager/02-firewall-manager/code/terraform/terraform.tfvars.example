@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars. OU IDs: AWS Organizations console, or `aws organizations list-organizational-units-for-parent`.
+sg_audit_ou_ids = ["ou-ab12-prod0001", "ou-ab12-dev00001", "ou-ab12-quickcrt"]
+audit_sg_vpc_id = "vpc-0a1b2c3d4e5f67890"
+
+enable_sg_audit = true
+remediate       = false # report only for the first weeks
+
+# 💰💰 $100/month + ~$288/month per firewall endpoint. Read notes.md section 7 (Cost) first.
+enable_network_firewall = false
+network_firewall_ou_ids = ["ou-ab12-quickcrt"]

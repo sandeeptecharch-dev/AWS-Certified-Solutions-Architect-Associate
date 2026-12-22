@@ -1,0 +1,4 @@
+# One domain per line. A leading dot also matches every subdomain.
+# .amazonaws.com keeps Systems Manager working: remove it and you lose your shell!
+.amazonaws.com
+.github.com

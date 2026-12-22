@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+environment = "lab"
+
+alb_security_group_id  = "sg-0123456789abcdef0"
+alb_https_listener_arn = "arn:aws:elasticloadbalancing:ap-south-1:<YOUR_ACCOUNT_ID>:listener/app/shopfast-prod-api/0123456789abcdef/0123456789abcdef"
+target_group_arn       = "arn:aws:elasticloadbalancing:ap-south-1:<YOUR_ACCOUNT_ID>:targetgroup/shopfast-prod-api/0123456789abcdef"
+alb_arn_suffix         = "app/shopfast-prod-api/0123456789abcdef"
+
+# Don't write the secret here. Pass it as an environment variable:
+#   export TF_VAR_origin_verify_values='["<output of: openssl rand -hex 24>"]'
+
+alert_email = "" # "security-oncall@example.com"
+
+# 💰 Only with an EXISTING Shield Advanced subscription ($3,000/month, 1-year commitment):
+shield_advanced_resources = {
+  # www = "arn:aws:cloudfront::<YOUR_ACCOUNT_ID>:distribution/E1EXAMPLE"
+  # api = "arn:aws:elasticloadbalancing:ap-south-1:<YOUR_ACCOUNT_ID>:loadbalancer/app/shopfast-prod-api/0123456789abcdef"
+}
+shield_emergency_contacts = [] # [{ email = "oncall@example.com", phone = "+910000000000" }]

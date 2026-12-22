@@ -1,0 +1,15 @@
+[
+  {"PolicyOwner": "111122223333", "PolicyId": "sample-sg-audit", "MemberAccount": "222233334444", "Violators": [], "EvaluationLimitExceeded": false, "IssueInfoMap": {}},
+  {"PolicyOwner": "111122223333", "PolicyId": "sample-sg-audit", "MemberAccount": "333344445555",
+   "Violators": [
+     {"ResourceId": "sg-0quickcartadmin01", "ViolationReason": "RESOURCE_VIOLATES_AUDIT_SECURITY_GROUP", "ResourceType": "AWS::EC2::SecurityGroup"},
+     {"ResourceId": "sg-0quickcartmysql02", "ViolationReason": "RESOURCE_VIOLATES_AUDIT_SECURITY_GROUP", "ResourceType": "AWS::EC2::SecurityGroup"}
+   ], "EvaluationLimitExceeded": false, "IssueInfoMap": {}},
+  {"PolicyOwner": "111122223333", "PolicyId": "sample-nfw", "MemberAccount": "444455556666",
+   "Violators": [
+     {"ResourceId": "vpc-0quickcartweb001", "ViolationReason": "INTERNET_TRAFFIC_NOT_INSPECTED", "ResourceType": "AWS::EC2::VPC"},
+     {"ResourceId": "vpc-0quickcartold002", "ViolationReason": "MISSING_FIREWALL_SUBNET_IN_AZ", "ResourceType": "AWS::EC2::VPC"}
+   ], "EvaluationLimitExceeded": false, "IssueInfoMap": {}},
+  {"PolicyOwner": "111122223333", "PolicyId": "sample-sg-audit", "MemberAccount": "555566667777", "Violators": [], "EvaluationLimitExceeded": false,
+   "IssueInfoMap": {"AWSCONFIG": "AWS Config is not recording AWS::EC2::SecurityGroup in this account"}}
+]

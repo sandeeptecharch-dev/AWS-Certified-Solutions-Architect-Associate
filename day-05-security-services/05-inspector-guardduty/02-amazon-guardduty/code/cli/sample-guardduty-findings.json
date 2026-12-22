@@ -1,0 +1,159 @@
+{
+ "Findings": [
+  {
+   "AccountId": "111122223333",
+   "Region": "ap-south-1",
+   "Id": "00000000000000000000000000000001",
+   "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/00000000000000000000000000000001",
+   "Partition": "aws",
+   "SchemaVersion": "2.0",
+   "Type": "UnauthorizedAccess:EC2/SSHBruteForce",
+   "Severity": 2.0,
+   "Title": "198.51.100.23 is performing SSH brute force attacks against i-0abc123def4567890.",
+   "CreatedAt": "2026-12-18T11:00:00.000Z",
+   "UpdatedAt": "2026-12-20T20:00:00.000Z",
+   "Resource": {
+    "ResourceType": "Instance",
+    "InstanceDetails": {
+     "InstanceId": "i-0abc123def4567890",
+     "InstanceType": "m7i.large",
+     "Tags": [
+      {
+       "Key": "Name",
+       "Value": "order-export-1"
+      }
+     ]
+    }
+   },
+   "Service": {
+    "ServiceName": "guardduty",
+    "Archived": false,
+    "Count": 412,
+    "EventFirstSeen": "2026-12-18T11:00:00.000Z",
+    "EventLastSeen": "2026-12-20T20:00:00.000Z"
+   }
+  },
+  {
+   "AccountId": "111122223333",
+   "Region": "ap-south-1",
+   "Id": "00000000000000000000000000000002",
+   "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/00000000000000000000000000000002",
+   "Partition": "aws",
+   "SchemaVersion": "2.0",
+   "Type": "CryptoCurrency:EC2/BitcoinTool.B!DNS",
+   "Severity": 8.0,
+   "Title": "The EC2 instance i-0abc123def4567890 is querying a domain name associated with Bitcoin-related activity.",
+   "CreatedAt": "2026-12-20T21:37:00.000Z",
+   "UpdatedAt": "2026-12-20T21:52:00.000Z",
+   "Resource": {
+    "ResourceType": "Instance",
+    "InstanceDetails": {
+     "InstanceId": "i-0abc123def4567890",
+     "InstanceType": "m7i.large",
+     "Tags": [
+      {
+       "Key": "Name",
+       "Value": "order-export-1"
+      }
+     ]
+    }
+   },
+   "Service": {
+    "ServiceName": "guardduty",
+    "Archived": false,
+    "Count": 37,
+    "EventFirstSeen": "2026-12-20T21:37:00.000Z",
+    "EventLastSeen": "2026-12-20T21:52:00.000Z"
+   }
+  },
+  {
+   "AccountId": "111122223333",
+   "Region": "ap-south-1",
+   "Id": "00000000000000000000000000000003",
+   "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/00000000000000000000000000000003",
+   "Partition": "aws",
+   "SchemaVersion": "2.0",
+   "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+   "Severity": 8.0,
+   "Title": "Credentials created exclusively for an EC2 instance using instance role shopfast-order-export have been used from an external IP address.",
+   "CreatedAt": "2026-12-20T21:44:00.000Z",
+   "UpdatedAt": "2026-12-20T21:49:00.000Z",
+   "Resource": {
+    "ResourceType": "AccessKey",
+    "AccessKeyDetails": {
+     "UserName": "shopfast-order-export",
+     "UserType": "AssumedRole",
+     "PrincipalId": "AROAEXAMPLE:i-0abc123def4567890"
+    }
+   },
+   "Service": {
+    "ServiceName": "guardduty",
+    "Archived": false,
+    "Count": 6,
+    "EventFirstSeen": "2026-12-20T21:44:00.000Z",
+    "EventLastSeen": "2026-12-20T21:49:00.000Z"
+   }
+  },
+  {
+   "AccountId": "111122223333",
+   "Region": "ap-south-1",
+   "Id": "00000000000000000000000000000004",
+   "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/00000000000000000000000000000004",
+   "Partition": "aws",
+   "SchemaVersion": "2.0",
+   "Type": "Recon:EC2/PortProbeUnprotectedPort",
+   "Severity": 2.0,
+   "Title": "An unprotected port on EC2 instance i-0fedcba9876543210 is being probed.",
+   "CreatedAt": "2026-12-15T03:00:00.000Z",
+   "UpdatedAt": "2026-12-20T19:00:00.000Z",
+   "Resource": {
+    "ResourceType": "Instance",
+    "InstanceDetails": {
+     "InstanceId": "i-0fedcba9876543210",
+     "InstanceType": "m7i.large",
+     "Tags": [
+      {
+       "Key": "Name",
+       "Value": "order-export-2"
+      }
+     ]
+    }
+   },
+   "Service": {
+    "ServiceName": "guardduty",
+    "Archived": false,
+    "Count": 88,
+    "EventFirstSeen": "2026-12-15T03:00:00.000Z",
+    "EventLastSeen": "2026-12-20T19:00:00.000Z"
+   }
+  },
+  {
+   "AccountId": "111122223333",
+   "Region": "ap-south-1",
+   "Id": "00000000000000000000000000000005",
+   "Arn": "arn:aws:guardduty:ap-south-1:111122223333:detector/12abc34d567e8fa901bc2d34e56789f0/finding/00000000000000000000000000000005",
+   "Partition": "aws",
+   "SchemaVersion": "2.0",
+   "Type": "Stealth:IAMUser/CloudTrailLoggingDisabled",
+   "Severity": 2.0,
+   "Title": "[SAMPLE] AWS CloudTrail trail was disabled.",
+   "CreatedAt": "2026-12-19T10:00:00.000Z",
+   "UpdatedAt": "2026-12-19T10:00:00.000Z",
+   "Resource": {
+    "ResourceType": "AccessKey",
+    "AccessKeyDetails": {
+     "UserName": "GeneratedFindingUserName",
+     "UserType": "IAMUser",
+     "PrincipalId": "AROAEXAMPLE:i-0abc123def4567890"
+    }
+   },
+   "Service": {
+    "ServiceName": "guardduty",
+    "Archived": false,
+    "Count": 1,
+    "EventFirstSeen": "2026-12-19T10:00:00.000Z",
+    "EventLastSeen": "2026-12-19T10:00:00.000Z"
+   }
+  }
+ ]
+}

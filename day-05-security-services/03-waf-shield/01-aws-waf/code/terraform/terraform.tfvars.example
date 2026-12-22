@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+environment = "lab"
+scope       = "REGIONAL" # CLOUDFRONT for distributions (everything is then created in us-east-1)
+
+# REGIONAL only. For CloudFront put the web_acl_arn output into the distribution's web_acl_id.
+resource_arns = {
+  # api = "arn:aws:elasticloadbalancing:ap-south-1:<YOUR_ACCOUNT_ID>:loadbalancer/app/shopfast-prod-api/0123456789abcdef"
+}
+
+enforce                 = false # 1-2 weeks of Count and log reading first, then true
+rate_limit_per_ip       = 2000  # per 5 minutes
+login_rate_limit_per_ip = 100   # per 5 minutes
+
+enable_anti_ddos   = false # 💰 $20/month + $0.15/M until 31 Jan 2027, then included
+enable_bot_control = false # 💰 $10/month + $1/M after 10M until 31 Jan 2027, then included
+
+alert_email = "" # "security-oncall@example.com"

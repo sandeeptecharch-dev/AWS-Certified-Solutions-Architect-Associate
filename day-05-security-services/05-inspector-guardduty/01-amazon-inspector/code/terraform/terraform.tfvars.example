@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and adjust.
+region      = "ap-south-1"
+project     = "shopfast-lab115"
+environment = "lab"
+
+# 💰 Inspector bills per resource. LAMBDA covers every recently used function in the account,
+# EC2 covers every eligible instance.
+scan_types = ["ECR", "LAMBDA"] # prod: ["EC2", "ECR", "LAMBDA"]
+
+# ⚠️ Replaces the registry-wide ECR scanning rules. Set false if another team owns them.
+manage_ecr_scanning     = true
+continuous_repositories = ["shopfast/prod/*"]
+on_push_repositories    = ["shopfast/dev/*"]
+
+accepted_vulnerabilities = {
+  # "CVE-2023-32681" = "Proxy-Authorization leak: we use no proxy. Accepted by security, review 2027-03"
+}
+
+alert_email = "" # "security-oncall@example.com"

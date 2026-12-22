@@ -1,0 +1,3 @@
+# Priority 200: east-west (VPC to VPC) traffic we allow. Log it first, then pass it.
+alert tcp $PAYMENTS_CLIENTS any -> $PAYMENTS 443 (msg:"SHOPFAST prod app to payments API"; flow:to_server,established; sid:1140101; rev:1;)
+pass tcp $PAYMENTS_CLIENTS any -> $PAYMENTS 443 (flow:to_server; sid:1140102; rev:1;)

@@ -1,0 +1,478 @@
+{
+ "findings": [
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000001",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2023-32681 - requests",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "MEDIUM",
+   "inspectorScore": 6.1,
+   "epss": {
+    "score": 0.06
+   },
+   "exploitAvailable": "NO",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-11-02T06:10:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_LAMBDA_FUNCTION",
+     "id": "arn:aws:lambda:ap-south-1:111122223333:function:shopfast-invoice-mailer:$LATEST",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsLambdaFunction": {
+       "functionName": "shopfast-invoice-mailer",
+       "runtime": "PYTHON_3_13",
+       "version": "$LATEST",
+       "codeSha256": "example",
+       "executionRoleArn": "arn:aws:iam::111122223333:role/shopfast-invoice-mailer"
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2023-32681",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "requests",
+      "version": "2.19.1",
+      "fixedInVersion": "2.31.0",
+      "packageManager": "PYTHONPKG"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000002",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2023-38545 - curl",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "CRITICAL",
+   "inspectorScore": 9.8,
+   "epss": {
+    "score": 0.26
+   },
+   "exploitAvailable": "NO",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-10-11T06:10:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_ECR_CONTAINER_IMAGE",
+     "id": "arn:aws:ecr:ap-south-1:111122223333:repository/shopfast/dev/load-test/sha256:73686f70666173742f6465762f6c6f61642d74657374323032352d3038000000",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsEcrContainerImage": {
+       "repositoryName": "shopfast/dev/load-test",
+       "imageTags": [
+        "2025-08"
+       ],
+       "imageHash": "sha256:73686f70666173742f6465762f6c6f61642d74657374323032352d3038000000",
+       "registry": "111122223333",
+       "platform": "DEBIAN_12",
+       "inUseCount": 0
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2023-38545",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "curl",
+      "version": "7.88.1",
+      "fixedInVersion": "8.4.0",
+      "packageManager": "OS"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000003",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2021-44228 - org.apache.logging.log4j:log4j-core",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "CRITICAL",
+   "inspectorScore": 10.0,
+   "epss": {
+    "score": 0.94
+   },
+   "exploitAvailable": "YES",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-12-01T05:20:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_EC2_INSTANCE",
+     "id": "i-0abc123def4567890",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "tags": {
+      "Name": "order-export-1",
+      "Project": "shopfast"
+     },
+     "details": {
+      "awsEc2Instance": {
+       "type": "m7i.large",
+       "platform": "AMAZON_LINUX_2023",
+       "vpcId": "vpc-0a1b2c3d4e5f67890"
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2021-44228",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "version": "2.14.1",
+      "fixedInVersion": "2.15.0",
+      "packageManager": "JAR"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000004",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2023-44487 - golang.org/x/net",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "HIGH",
+   "inspectorScore": 7.5,
+   "epss": {
+    "score": 0.94
+   },
+   "exploitAvailable": "YES",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-12-10T09:00:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_ECR_CONTAINER_IMAGE",
+     "id": "arn:aws:ecr:ap-south-1:111122223333:repository/shopfast/prod/checkout-api/sha256:73686f70666173742f70726f642f636865636b6f75742d617069763431320000",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsEcrContainerImage": {
+       "repositoryName": "shopfast/prod/checkout-api",
+       "imageTags": [
+        "v412"
+       ],
+       "imageHash": "sha256:73686f70666173742f70726f642f636865636b6f75742d617069763431320000",
+       "registry": "111122223333",
+       "platform": "DEBIAN_12",
+       "inUseCount": 24
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2023-44487",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "golang.org/x/net",
+      "version": "0.15.0",
+      "fixedInVersion": "0.17.0",
+      "packageManager": "GOBINARY"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000005",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2024-6345 - setuptools",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "HIGH",
+   "inspectorScore": 8.8,
+   "epss": {
+    "score": 0.02
+   },
+   "exploitAvailable": "NO",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-12-08T09:00:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_ECR_CONTAINER_IMAGE",
+     "id": "arn:aws:ecr:ap-south-1:111122223333:repository/shopfast/prod/search-api/sha256:73686f70666173742f70726f642f7365617263682d6170697638380000000000",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsEcrContainerImage": {
+       "repositoryName": "shopfast/prod/search-api",
+       "imageTags": [
+        "v88"
+       ],
+       "imageHash": "sha256:73686f70666173742f70726f642f7365617263682d6170697638380000000000",
+       "registry": "111122223333",
+       "platform": "DEBIAN_12",
+       "inUseCount": 12
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2024-6345",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "setuptools",
+      "version": "65.5.0",
+      "fixedInVersion": "70.0.0",
+      "packageManager": "PYTHONPKG"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000006",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2018-18074 - requests",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "HIGH",
+   "inspectorScore": 7.5,
+   "epss": {
+    "score": 0.01
+   },
+   "exploitAvailable": "NO",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-11-02T06:10:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_LAMBDA_FUNCTION",
+     "id": "arn:aws:lambda:ap-south-1:111122223333:function:shopfast-invoice-mailer:$LATEST",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsLambdaFunction": {
+       "functionName": "shopfast-invoice-mailer",
+       "runtime": "PYTHON_3_13",
+       "version": "$LATEST",
+       "codeSha256": "example",
+       "executionRoleArn": "arn:aws:iam::111122223333:role/shopfast-invoice-mailer"
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2018-18074",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "requests",
+      "version": "2.19.1",
+      "fixedInVersion": "2.20.0",
+      "packageManager": "PYTHONPKG"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000007",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2023-44487 - golang.org/x/net",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "HIGH",
+   "inspectorScore": 7.5,
+   "epss": {
+    "score": 0.94
+   },
+   "exploitAvailable": "YES",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-12-10T09:00:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_ECR_CONTAINER_IMAGE",
+     "id": "arn:aws:ecr:ap-south-1:111122223333:repository/shopfast/dev/checkout-api/sha256:73686f70666173742f6465762f636865636b6f75742d61706970722d31323037",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "details": {
+      "awsEcrContainerImage": {
+       "repositoryName": "shopfast/dev/checkout-api",
+       "imageTags": [
+        "pr-1207"
+       ],
+       "imageHash": "sha256:73686f70666173742f6465762f636865636b6f75742d61706970722d31323037",
+       "registry": "111122223333",
+       "platform": "DEBIAN_12",
+       "inUseCount": 0
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2023-44487",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "golang.org/x/net",
+      "version": "0.15.0",
+      "fixedInVersion": "0.17.0",
+      "packageManager": "GOBINARY"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000008",
+   "awsAccountId": "111122223333",
+   "type": "PACKAGE_VULNERABILITY",
+   "title": "CVE-2021-44228 - org.apache.logging.log4j:log4j-core",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "None Provided"
+    }
+   },
+   "severity": "CRITICAL",
+   "inspectorScore": 10.0,
+   "epss": {
+    "score": 0.94
+   },
+   "exploitAvailable": "YES",
+   "fixAvailable": "YES",
+   "firstObservedAt": "2026-12-01T05:20:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "CLOSED",
+   "resources": [
+    {
+     "type": "AWS_EC2_INSTANCE",
+     "id": "i-0fedcba9876543210",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "tags": {
+      "Name": "order-export-2",
+      "Project": "shopfast"
+     },
+     "details": {
+      "awsEc2Instance": {
+       "type": "m7i.large",
+       "platform": "AMAZON_LINUX_2023",
+       "vpcId": "vpc-0a1b2c3d4e5f67890"
+      }
+     }
+    }
+   ],
+   "packageVulnerabilityDetails": {
+    "vulnerabilityId": "CVE-2021-44228",
+    "source": "NVD",
+    "vulnerablePackages": [
+     {
+      "name": "org.apache.logging.log4j:log4j-core",
+      "version": "2.14.1",
+      "fixedInVersion": "2.15.0",
+      "packageManager": "JAR"
+     }
+    ]
+   }
+  },
+  {
+   "findingArn": "arn:aws:inspector2:ap-south-1:111122223333:finding/00000000000000000000000000000009",
+   "awsAccountId": "111122223333",
+   "type": "NETWORK_REACHABILITY",
+   "title": "Port 22 is reachable from an Internet Gateway - TCP",
+   "description": "Sample data for practice",
+   "remediation": {
+    "recommendation": {
+     "text": "You can restrict access to your instance by modifying the Security Groups or ACLs in the network path."
+    }
+   },
+   "severity": "MEDIUM",
+   "firstObservedAt": "2026-12-01T05:20:00+00:00",
+   "lastObservedAt": "2026-12-20T18:00:00+00:00",
+   "status": "ACTIVE",
+   "resources": [
+    {
+     "type": "AWS_EC2_INSTANCE",
+     "id": "i-0abc123def4567890",
+     "partition": "aws",
+     "region": "ap-south-1",
+     "tags": {
+      "Name": "order-export-1",
+      "Project": "shopfast"
+     },
+     "details": {
+      "awsEc2Instance": {
+       "type": "m7i.large",
+       "platform": "AMAZON_LINUX_2023",
+       "vpcId": "vpc-0a1b2c3d4e5f67890"
+      }
+     }
+    }
+   ],
+   "networkReachabilityDetails": {
+    "openPortRange": {
+     "begin": 22,
+     "end": 22
+    },
+    "protocol": "TCP",
+    "networkPath": {
+     "steps": [
+      {
+       "componentId": "igw-0a1b2c3d4e5f67890",
+       "componentType": "AWS::EC2::InternetGateway"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
